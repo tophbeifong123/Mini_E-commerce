@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: nestjs_pg
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: mydb
+    ports:
+      - '5432:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: nestjs_app
+    restart: on-failure
+    ports:
+      - '3000:3000'
+    environment:
+      DB_HOST: db
+      DB_PORT: '5432'
+      DB_USER: postgres
+      DB_PASSWORD: mypassword
+      DB_NAME: mydb
+      NODE_ENV: development
+    volumes:
+      - ./src:/app/src
+      - /app/node_modules
+    command: pnpm start:dev
+    depends_on:
+      - db
+
+volumes:
+  db-data:
+    driver: local
