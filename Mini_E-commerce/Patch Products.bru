@@ -1,0 +1,28 @@
+meta {
+  name: Patch Products
+  type: http
+  seq: 4
+}
+
+patch {
+  url: http://localhost:3000/api/products
+  body: json
+  auth: inherit
+}
+
+body:json {
+  
+    {
+      "id": 2,
+      "name": "Sony PlayStation 4 Pro",
+      "description": "เครื่องเกมคอนโซลยอดฮิตในตำนาน (สินค้าหมดชั่วคราว)",
+      "price": "1100",
+      "isActive": false
+    }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
